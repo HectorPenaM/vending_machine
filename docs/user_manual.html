@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>User Manual</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; max-width: 800px; margin: 30px auto; color: #000; }
+  h1 { font-size: 16pt; margin-bottom: 6pt; }
+  h2 { font-size: 13pt; margin-top: 16pt; margin-bottom: 4pt; }
+  p, li { margin: 0 0 6pt 0; }
+  table { border-collapse: collapse; margin: 6pt 0 10pt 0; width: 100%; }
+  th, td { border: 0.5pt solid #999999; padding: 3pt 5pt; vertical-align: middle; font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.0; }
+  th { background: #1F4E78; color: #FFFFFF; font-weight: bold; text-align: center; }
+  td { color: #000000; text-align: left; }
+  td code { font-size: 9pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<h1>User Manual</h1>
+
+<h2>Setting up the machine</h2>
+<p>The vending machine runs on an ESP32-WROOM board connected to a computer through USB. All interaction with the machine happens through a serial terminal.</p>
+<ul>
+  <li><b>Flashing:</b> From the project folder, the firmware can be built and flashed with <code>idf.py build</code> followed by <code>idf.py -p &lt;PORT&gt; flash</code>, where <code>&lt;PORT&gt;</code> is the board's serial port (for example, <code>COM3</code>). Alternatively, the submitted binary can be flashed directly with <code>esptool.py --chip esp32 -p &lt;PORT&gt; write_flash 0x10000 vending_machine.bin</code>. This assumes the board already holds an ESP-IDF bootloader and partition table; otherwise, use <code>idf.py flash</code>.</li>
+  <li><b>Connecting:</b> Open a serial terminal at <b>9600 baud</b>, for example with <code>idf.py -p &lt;PORT&gt; monitor -b 9600</code>. The ESP32's bootloader prints at a different speed, so the first few lines after a reset appear garbled. This is expected, and all output from the vending machine itself is readable.</li>
+</ul>
+<p>On startup, the machine prints a welcome banner with the available commands, followed by a status table that shows the sodas, their prices, the units left, and the coins in storage.</p>
+
+<h2>Buying a soda</h2>
+<ol>
+  <li>Select a soda by typing its number or its name.</li>
+  <li>Insert coins one at a time. After each coin, the machine shows the current credit and the amount still needed.</li>
+  <li>As soon as the credit covers the price, the soda is dispensed automatically along with any change.</li>
+</ol>
+
+<table>
+  <tr><th>Soda</th><th>Command</th><th>Price</th></tr>
+  <tr><td>Cola</td><td><code>1</code> or <code>COLA</code></td><td>$0.25</td></tr>
+  <tr><td>Grape</td><td><code>2</code> or <code>GRAPE</code></td><td>$0.30</td></tr>
+  <tr><td>Orange</td><td><code>3</code> or <code>ORANGE</code></td><td>$0.45</td></tr>
+  <tr><td>Lime</td><td><code>4</code> or <code>LIME</code></td><td>$0.40</td></tr>
+</table>
+
+<table>
+  <tr><th>Coin</th><th>Command</th></tr>
+  <tr><td>Nickel (5¢)</td><td><code>N</code> or <code>5</code></td></tr>
+  <tr><td>Dime (10¢)</td><td><code>D</code> or <code>10</code></td></tr>
+  <tr><td>Quarter (25¢)</td><td><code>Q</code> or <code>25</code></td></tr>
+</table>
+
+<p>A different soda can be selected at any point before the purchase completes. If the credit already covers the price of the new selection, it is dispensed immediately. Otherwise, the selection is switched and the credit is kept.</p>
+
+<h2>Other commands</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>C</code> or <code>CANCEL</code></td><td>Cancels the current selection and refunds the coins inserted</td></tr>
+  <tr><td><code>S</code> or <code>STATUS</code></td><td>Shows the sodas, prices, units left, coins in storage, and any active faults</td></tr>
+  <tr><td><code>FIX</code></td><td>Attempts to repair the machine when it is out of service</td></tr>
+  <tr><td><code>RESET</code></td><td>Restores the machine to its factory state (10 of each soda, 40 nickels, 20 dimes, 8 quarters) and clears all faults. Any coins inserted are refunded first</td></tr>
+</table>
+<p>Commands are not case-sensitive, and spaces are ignored. Any input that is not a valid command is answered with an <i>Invalid command</i> message.</p>
+
+<h2>Messages</h2>
+<table>
+  <tr><th>Message</th><th>Meaning</th></tr>
+  <tr><td><code>Please select a soda first.</code></td><td>A coin was inserted before selecting a soda. The coin is returned</td></tr>
+  <tr><td><code>Sorry, that soda is sold out.</code></td><td>The selected soda has no units left. The previous selection, if any, is kept</td></tr>
+  <tr><td><code>Sorry, cannot make change. Insert smaller coins or cancel.</code></td><td>The machine does not have the coins to return the change for that coin. The coin is returned and the credit is unchanged</td></tr>
+  <tr><td><code>[EXACT_CHANGE_REQUIRED]</code> (in the status table)</td><td>The machine may not be able to return change for some purchases. Paying with exact change is recommended</td></tr>
+</table>
+
+<h2>Faults</h2>
+<p>The machine may go out of service at random due to one of four simulated faults. When this happens, a fault message is printed along with the active faults, and any coins inserted in the current transaction are refunded. While the machine is out of service, coins, selections and cancellations are rejected, and the status table shows an <code>[OUT OF SERVICE]</code> warning.</p>
+<table>
+  <tr><th>Fault</th><th>How to repair</th></tr>
+  <tr><td>Computer</td><td><code>FIX</code> runs a self-test. If it fails, the machine performs a factory reset automatically. Either way, the machine returns to service</td></tr>
+  <tr><td>Coin mechanism</td><td><code>FIX</code></td></tr>
+  <tr><td>Jam</td><td><code>FIX</code></td></tr>
+  <tr><td>Security</td><td><code>RESET</code> only. <code>FIX</code> responds with <i>Security fault cannot be fixed. Type RESET.</i></td></tr>
+</table>
+<p>More than one fault can be active at the same time. In that case, <code>FIX</code> clears the faults it can, and the machine stays out of service until the remaining ones are cleared.</p>
+
+<h2>Service commands</h2>
+<p>The commands <code>T1</code>, <code>T2</code>, <code>T3</code> and <code>T4</code> raise a computer, coin mechanism, jam, or security fault, respectively. They are intended for testing and demonstration, and behave exactly like a randomly generated fault.</p>
+
+</body>
+</html>

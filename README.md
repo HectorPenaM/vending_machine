@@ -122,9 +122,10 @@ Change is at most 20¢. `make_change` does a bounded exhaustive search over quar
 ## Project layout
 
 ```
-main/         app_main, task functions, queue setup, priorities (main.c, main.h)
-vending/      state, FSM, change-making, faults, all user-facing messages (vending.c, vending_api.h)
-user_input/   command parser (user_input.c, user_input_api.h)
-uart/         UART driver setup and line reading (uart.c, uart_api.h)
-utils/        MIN/MAX helpers
+main/             app_main, task functions, queue setup, priorities (main.c, main.h)
+src/vending/      state, FSM, change-making, faults, all user-facing messages (vending.c, vending_api.h)
+src/user_input/   command parser (user_input.c, user_input_api.h)
+src/uart/         UART driver setup and line reading (uart.c, uart_api.h)
+src/utils/        MIN/MAX helpers
+docs/             diagrams, test procedure, user manual
 ```

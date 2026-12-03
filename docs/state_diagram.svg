@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="830" viewBox="0 0 1450 830" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/>
+    </marker>
+  </defs>
+
+  <rect width="1450" height="830" fill="#ffffff"/>
+
+  <!-- Initial state -->
+  <circle cx="330" cy="140" r="10" fill="#222"/>
+  <path d="M337,150 L384,220" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="350" y="130" font-size="14" fill="#222">power-on / factory reset</text>
+
+  <!-- States -->
+  <circle cx="420" cy="275" r="62" fill="#e8f0fe" stroke="#1a3d7c" stroke-width="2.5"/>
+  <text x="420" y="282" font-size="20" font-weight="bold" text-anchor="middle" fill="#1a3d7c">IDLE</text>
+
+  <circle cx="980" cy="275" r="62" fill="#e8f0fe" stroke="#1a3d7c" stroke-width="2.5"/>
+  <text x="980" y="282" font-size="18" font-weight="bold" text-anchor="middle" fill="#1a3d7c">SELECTED</text>
+
+  <circle cx="700" cy="615" r="62" fill="#fdecea" stroke="#b3261e" stroke-width="2.5"/>
+  <text x="700" y="622" font-size="20" font-weight="bold" text-anchor="middle" fill="#b3261e">FAULT</text>
+
+  <!-- IDLE -> SELECTED -->
+  <path d="M451,221 Q700,100 947,220" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="700" y="145" font-size="14" text-anchor="middle" fill="#222">select [in stock] / store selection</text>
+
+  <!-- SELECTED -> IDLE -->
+  <path d="M918,275 L484,275" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <g font-size="14" text-anchor="middle" fill="#222">
+    <text x="700" y="306">coin [credit ≥ price, change possible] / dispense + change</text>
+    <text x="700" y="324">select [credit ≥ new price, change possible] / dispense + change</text>
+    <text x="700" y="342">CANCEL / refund inserted coins</text>
+    <text x="700" y="360">RESET / refund + factory reset</text>
+  </g>
+
+  <!-- IDLE self-loop -->
+  <path d="M362,254 C270,190 270,360 361,297" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <g font-size="14" text-anchor="end" fill="#222">
+    <text x="282" y="236">coin / "select first"</text>
+    <text x="282" y="254">select [sold out] / "sold out"</text>
+    <text x="282" y="272">CANCEL / nothing to refund</text>
+    <text x="282" y="290">FIX / "no fault to fix"</text>
+    <text x="282" y="308">STATUS / show status</text>
+    <text x="282" y="326">RESET / factory reset</text>
+  </g>
+
+  <!-- SELECTED self-loop -->
+  <path d="M1038,254 C1130,190 1130,360 1039,297" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <g font-size="14" text-anchor="start" fill="#222">
+    <text x="1118" y="236">coin [credit &lt; price] / add credit</text>
+    <text x="1118" y="254">coin [change impossible] / reject coin</text>
+    <text x="1118" y="272">select [credit &lt; new price] / switch</text>
+    <text x="1118" y="290">select [sold out] / keep selection</text>
+    <text x="1118" y="308">FIX / "no fault to fix"</text>
+    <text x="1118" y="326">STATUS / show status</text>
+  </g>
+
+  <!-- IDLE -> FAULT (fault raised) -->
+  <path d="M460,323 L659,566" stroke="#b3261e" stroke-width="2" stroke-dasharray="8,6" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="572" y="440" font-size="14" fill="#b3261e">fault raised</text>
+
+  <!-- SELECTED -> FAULT (fault raised + refund) -->
+  <path d="M940,323 L741,566" stroke="#b3261e" stroke-width="2" stroke-dasharray="8,6" fill="none" marker-end="url(#arrowRed)"/>
+  <text x="858" y="440" font-size="14" fill="#b3261e">fault raised / refund inserted coins</text>
+
+  <!-- FAULT -> IDLE -->
+  <path d="M638,617 Q410,612 388,339" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <g font-size="14" text-anchor="end" fill="#222">
+    <text x="392" y="500">FIX [no security fault] / clear faults</text>
+    <text x="392" y="518">FIX [self-test fails] / factory reset</text>
+    <text x="392" y="536">RESET / factory reset</text>
+  </g>
+
+  <!-- FAULT self-loop -->
+  <path d="M758,594 C850,530 850,700 759,637" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <g font-size="14" text-anchor="start" fill="#222">
+    <text x="852" y="588">coin, select, CANCEL / rejected</text>
+    <text x="852" y="606">FIX [security fault active] / "RESET required"</text>
+    <text x="852" y="624">STATUS / show status</text>
+    <text x="852" y="642" fill="#b3261e">fault raised / add fault to active set</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="14" fill="#222">
+    <rect x="40" y="700" width="470" height="100" fill="none" stroke="#999" stroke-width="1"/>
+    <path d="M60,728 L130,728" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="145" y="733">user command (vending_machine_task)</text>
+    <path d="M60,758 L130,758" stroke="#b3261e" stroke-width="2" stroke-dasharray="8,6" marker-end="url(#arrowRed)"/>
+    <text x="145" y="763" fill="#b3261e">fault (error_handler_task)</text>
+    <text x="60" y="788">Labels: event [guard] / action</text>
+  </g>
+</svg>

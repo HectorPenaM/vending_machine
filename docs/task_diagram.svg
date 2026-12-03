@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="660" viewBox="0 0 1360 660" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a3d7c"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/>
+    </marker>
+  </defs>
+
+  <rect width="1360" height="660" fill="#ffffff"/>
+
+  <!-- ===== Nodes ===== -->
+
+  <!-- UART -->
+  <rect x="30" y="60" width="140" height="70" fill="#f1f3f4" stroke="#555" stroke-width="2"/>
+  <text x="100" y="91" font-size="16" font-weight="bold" text-anchor="middle" fill="#333">UART0</text>
+  <text x="100" y="111" font-size="13" text-anchor="middle" fill="#333">serial terminal</text>
+
+  <!-- user_input_task -->
+  <rect x="240" y="60" width="220" height="70" rx="10" fill="#e8f0fe" stroke="#1a3d7c" stroke-width="2"/>
+  <text x="350" y="91" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a3d7c">user_input_task</text>
+  <text x="350" y="112" font-size="13" text-anchor="middle" fill="#1a3d7c">priority 3</text>
+
+  <!-- fault_gen_task -->
+  <rect x="240" y="410" width="220" height="70" rx="10" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+  <text x="350" y="441" font-size="16" font-weight="bold" text-anchor="middle" fill="#b3261e">fault_gen_task</text>
+  <text x="350" y="462" font-size="13" text-anchor="middle" fill="#b3261e">priority 2 · every 30 s</text>
+
+  <!-- vending_machine_task -->
+  <rect x="750" y="60" width="250" height="70" rx="10" fill="#e8f0fe" stroke="#1a3d7c" stroke-width="2"/>
+  <text x="875" y="91" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a3d7c">vending_machine_task</text>
+  <text x="875" y="112" font-size="13" text-anchor="middle" fill="#1a3d7c">priority 3</text>
+
+  <!-- error_handler_task -->
+  <rect x="750" y="410" width="250" height="70" rx="10" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>
+  <text x="875" y="441" font-size="16" font-weight="bold" text-anchor="middle" fill="#b3261e">error_handler_task</text>
+  <text x="875" y="462" font-size="13" text-anchor="middle" fill="#b3261e">priority 4 (highest)</text>
+
+  <!-- display_task -->
+  <rect x="1100" y="235" width="200" height="70" rx="10" fill="#e6f4ea" stroke="#1e6b34" stroke-width="2"/>
+  <text x="1200" y="266" font-size="16" font-weight="bold" text-anchor="middle" fill="#1e6b34">display_task</text>
+  <text x="1200" y="287" font-size="13" text-anchor="middle" fill="#1e6b34">priority 1 (lowest)</text>
+
+  <!-- Shared state -->
+  <rect x="760" y="225" width="230" height="90" fill="#fff8e1" stroke="#8a6d00" stroke-width="2.5" stroke-dasharray="none"/>
+  <text x="875" y="257" font-size="16" font-weight="bold" text-anchor="middle" fill="#6b5500">vm_state</text>
+  <text x="875" y="278" font-size="13" text-anchor="middle" fill="#6b5500">stock, coins, credit, faults, FSM state</text>
+  <text x="875" y="299" font-size="13" text-anchor="middle" fill="#6b5500">protected by vm_state_mutex</text>
+  <!-- lock icon -->
+  <g transform="translate(962,232)">
+    <path d="M3,9 V5 a5,5 0 0 1 10,0 V9" fill="none" stroke="#8a6d00" stroke-width="2"/>
+    <rect x="0" y="9" width="16" height="12" rx="2" fill="#8a6d00"/>
+  </g>
+
+  <!-- ===== Queues ===== -->
+
+  <!-- cmd_queue (horizontal) -->
+  <g>
+    <rect x="530" y="80" width="150" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+    <line x1="560" y1="80" x2="560" y2="110" stroke="#222"/>
+    <line x1="590" y1="80" x2="590" y2="110" stroke="#222"/>
+    <line x1="620" y1="80" x2="620" y2="110" stroke="#222"/>
+    <line x1="650" y1="80" x2="650" y2="110" stroke="#222"/>
+    <text x="605" y="70" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">cmd_queue</text>
+    <text x="605" y="128" font-size="12" text-anchor="middle" fill="#555">vm_cmd_t × 10</text>
+  </g>
+
+  <!-- fault_queue (horizontal) -->
+  <g>
+    <rect x="530" y="430" width="150" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+    <line x1="567" y1="430" x2="567" y2="460" stroke="#222"/>
+    <line x1="605" y1="430" x2="605" y2="460" stroke="#222"/>
+    <line x1="642" y1="430" x2="642" y2="460" stroke="#222"/>
+    <text x="605" y="420" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">fault_queue</text>
+    <text x="605" y="478" font-size="12" text-anchor="middle" fill="#555">fault id (uint8_t) × 4</text>
+  </g>
+
+  <!-- snapshot_trigger_queue (vertical) -->
+  <g>
+    <rect x="1185" y="345" width="30" height="80" fill="#fff" stroke="#222" stroke-width="2"/>
+    <line x1="1185" y1="361" x2="1215" y2="361" stroke="#222"/>
+    <line x1="1185" y1="377" x2="1215" y2="377" stroke="#222"/>
+    <line x1="1185" y1="393" x2="1215" y2="393" stroke="#222"/>
+    <line x1="1185" y1="409" x2="1215" y2="409" stroke="#222"/>
+    <text x="1060" y="372" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">snapshot_</text>
+    <text x="1060" y="389" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">trigger_queue</text>
+    <text x="1060" y="406" font-size="12" text-anchor="middle" fill="#555">uint8_t × 10</text>
+  </g>
+
+  <!-- ===== Message arrows (queues) ===== -->
+
+  <!-- UART -> user_input -->
+  <path d="M170,95 L238,95" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="204" y="86" font-size="12" text-anchor="middle" fill="#555">lines</text>
+
+  <!-- user_input -> cmd_queue -> vending -->
+  <path d="M460,95 L528,95" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M680,95 L748,95" stroke="#222" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- user_input -> fault_queue (T1-T4) -->
+  <path d="M400,130 L400,290 L500,290 L500,445" stroke="#b3261e" stroke-width="2" fill="none"/>
+  <text x="410" y="283" font-size="13" fill="#b3261e">T1–T4 test commands</text>
+
+  <!-- fault_gen -> fault_queue -> error_handler -->
+  <path d="M460,445 L528,445" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <circle cx="500" cy="445" r="4" fill="#b3261e"/>
+  <path d="M680,445 L748,445" stroke="#b3261e" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+
+  <!-- vending -> snapshot_trigger_queue (around the right) -->
+  <path d="M1000,95 L1330,95 L1330,525 L1200,525 L1200,427" stroke="#1e6b34" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <!-- error_handler -> snapshot_trigger_queue -->
+  <path d="M1000,460 L1100,460 L1100,525 L1200,525" stroke="#1e6b34" stroke-width="2" fill="none"/>
+  <circle cx="1200" cy="525" r="4" fill="#1e6b34"/>
+  <text x="1265" y="545" font-size="12" text-anchor="middle" fill="#1e6b34">refresh requests</text>
+  <!-- snapshot_trigger_queue -> display -->
+  <path d="M1200,345 L1200,307" stroke="#1e6b34" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- ===== Shared-state access (mutex) ===== -->
+  <path d="M875,130 L875,223" stroke="#1a3d7c" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="885" y="175" font-size="13" fill="#1a3d7c">vending_machine_fsm()</text>
+
+  <path d="M875,410 L875,317" stroke="#1a3d7c" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="885" y="370" font-size="13" fill="#1a3d7c">vm_raise_fault()</text>
+
+  <path d="M990,270 L1098,270" stroke="#1a3d7c" stroke-width="2" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="1044" y="260" font-size="12" text-anchor="middle" fill="#1a3d7c">snapshot copy</text>
+
+  <!-- ===== Legend ===== -->
+  <g font-size="13" fill="#222">
+    <rect x="30" y="540" width="560" height="100" fill="none" stroke="#999"/>
+    <path d="M50,565 L110,565" stroke="#222" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="122" y="569">message through a FreeRTOS queue</text>
+    <path d="M50,592 L110,592" stroke="#1a3d7c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/>
+    <text x="122" y="596">access to vm_state while holding the mutex</text>
+    <text x="50" y="624">All tasks pinned to core 1. Higher number = higher priority.</text>
+  </g>
+</svg>
