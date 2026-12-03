@@ -20,7 +20,11 @@
 /* Core that all tasks are pinned to */
 #define TASK_CORE_ID        (1)
 
-/* Task priorities as per the assignment: */
+/* Task priorities as per the assignment:
+   - Error handler is highest so a fault is applied before any queued user command.
+   - User input and vending run at the same level since neither should starve the other.
+   - Fault generator sits below them because it only wakes once per FAULT_PERIOD_MS.
+   - Display is lowest because it is cosmetic and can wait until the machine is idle. */
 #define PRIO_ERROR_HANDLER  (4)
 #define PRIO_USER_INPUT     (3)
 #define PRIO_VENDING        (3)
