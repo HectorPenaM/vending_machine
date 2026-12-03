@@ -1,2 +1,2 @@
-idf_component_register(SRCS "main.c" "../uart/uart.c" "../vending/vending.c" "../user_input/user_input.c"
-                    INCLUDE_DIRS "." "../uart" "../vending" "../utils" "../user_input")
+idf_component_register(SRCS "main.c" "../src/uart/uart.c" "../src/vending/vending.c" "../src/user_input/user_input.c"
+                    INCLUDE_DIRS "." "../src/uart" "../src/vending" "../src/utils" "../src/user_input")
