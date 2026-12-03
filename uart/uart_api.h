@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "freertos/FreeRTOS.h"
 #include "esp_err.h"
+#include "vending_api.h"
 
 /* UART port used for console / user input */
 #define UART_API_PORT           (UART_NUM_0)
